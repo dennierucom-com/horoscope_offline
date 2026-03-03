@@ -1,14 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import HoroscopeCard from './HoroscopeCard';
+import SadesatiTracker from './SadesatiTracker';
 import { useAI } from '../hooks/useAI';
+import { calculateMoonSign, CURRENT_SATURN_SIGN } from '../utils/astrology';
 
 const Dashboard = () => {
   const { isReady, isGenerating, progress, result, generateHoroscope } = useAI();
   const [formData, setFormData] = useState({
     birthYear: '1995',
     birthMonth: '05',
+    birthDay: '15',
     birthHour: '14'
   });
+
+  const userMoonSign = useMemo(() => {
+    return calculateMoonSign(formData.birthYear, formData.birthMonth, formData.birthDay);
+  }, [formData.birthYear, formData.birthMonth, formData.birthDay]);
 
   const handleGenerate = () => {
     generateHoroscope(formData);
@@ -22,6 +29,12 @@ const Dashboard = () => {
         isGenerating={isGenerating}
         isReady={isReady}
         progress={progress}
+      />
+
+      {/* Sadesati Tracker Section */}
+      <SadesatiTracker
+        userMoonSign={userMoonSign}
+        currentSaturnSign={CURRENT_SATURN_SIGN}
       />
 
       {/* Input Section - Bento Grid Style */}
@@ -44,6 +57,24 @@ const Dashboard = () => {
                 type="number"
                 value={formData.birthMonth}
                 onChange={(e) => setFormData({...formData, birthMonth: e.target.value})}
+                className="bg-primary/5 border-none rounded-lg p-2 text-sm focus:ring-2 focus:ring-accent/50 outline-none"
+              />
+            </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-[10px] font-bold uppercase text-primary/60">Day</label>
+              <input
+                type="number"
+                value={formData.birthDay}
+                onChange={(e) => setFormData({...formData, birthDay: e.target.value})}
+                className="bg-primary/5 border-none rounded-lg p-2 text-sm focus:ring-2 focus:ring-accent/50 outline-none"
+              />
+            </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-[10px] font-bold uppercase text-primary/60">Hour</label>
+              <input
+                type="number"
+                value={formData.birthHour}
+                onChange={(e) => setFormData({...formData, birthHour: e.target.value})}
                 className="bg-primary/5 border-none rounded-lg p-2 text-sm focus:ring-2 focus:ring-accent/50 outline-none"
               />
             </div>

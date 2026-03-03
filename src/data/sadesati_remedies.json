@@ -1,0 +1,30 @@
+{
+  "Phase 1: Rising": {
+    "theme": "Mental pressure, travel, expenses.",
+    "lesson": "Prioritize mental well-being and mindful spending during this period of introspection.",
+    "color": "#FACC15",
+    "vibe": "Subtle Warning",
+    "icon": "self_improvement"
+  },
+  "Phase 2: Peak": {
+    "theme": "Physical health, identity, hard work.",
+    "lesson": "Embrace discipline and focus on physical resilience. Hard work now yields long-term rewards.",
+    "color": "#F59E0B",
+    "vibe": "High Priority",
+    "icon": "priority_high"
+  },
+  "Phase 3: Setting": {
+    "theme": "Family disputes, financial restructuring.",
+    "lesson": "Foster family harmony and re-evaluate financial goals as you emerge stronger.",
+    "color": "#10B981",
+    "vibe": "Resolution",
+    "icon": "volunteer_activism"
+  },
+  "Inactive": {
+    "theme": "Personal growth and stability.",
+    "lesson": "Enjoy this calm period to build your foundations and prepare for future cycles.",
+    "color": "#60A5FA",
+    "vibe": "Calm Period",
+    "icon": "sunny"
+  }
+}
